@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados ICFES - INSTITUCION EDUCATIVA TECNICA INDUSTRIAL JOSE CASTILLO BOLIVAR</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="Style.css">
+    <script>
+        function showSection(id) {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+            const buttons = document.querySelectorAll('.menu button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.getElementById('btn-' + id).classList.add('active');
+        }
+        window.onload = () => showSection('inicio');
+
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            const toggle = document.querySelector('.sidebar-toggle');
+
+            sidebar.classList.toggle('collapsed');
+            toggle.classList.toggle('active');
+        }
+
+    </script>
+</head>
+
+<body>
+    <button class="sidebar-toggle" onclick="toggleSidebar()">
+        <span></span>
+    </button>
+    <aside class="sidebar">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Iconic_image_of_a_open_book.png/120px-Iconic_image_of_a_open_book.png"
+            alt="Logo Colegio" />
+        <nav class="menu">
+            <button id="btn-inicio" onclick="showSection('inicio')">Inicio / Resumen</button>
+            <button id="btn-estudiantes" onclick="showSection('estudiantes')">Estudiantes</button>
+            <button id="btn-areas" onclick="showSection('areas')">Resultados por área</button>
+            <button id="btn-comparador" onclick="showSection('comparador')">Comparador</button>
+            <button id="btn-reportes" onclick="showSection('reportes')">Reportes / Exportar</button>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <!-- Sección inicio/resumen -->
+        <section id="inicio" class="section">
+            <h2 class="section-title">Resumen General</h2>
+            <div class="cards">
+                <div class="card">Promedio global ICFES: <strong>238.5</strong></div>
+                <div class="card">Mejor puntaje: <strong>365</strong></div>
+                <div class="card">Área más fuerte: <strong>Lectura Crítica (51.8)</strong></div>
+                <div class="card">Área más débil: <strong>Sociales y ciudadanas (43.98)</strong></div>
+                <div class="card">Estudiantes: <strong>90</strong></div>
+            </div>
+        </section>
+
+        <!-- Sección estudiantes -->
+        <section id="estudiantes" class="section hidden">
+            <h2 class="section-title">Ranking de Estudiantes</h2>
+            <div class="scroll-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th># Registro</th>
+                            <th>Nombre</th>
+                            <th>Puntaje Lectura Crítica</th>
+                            <th>Nivel LC</th>
+                            <th>Puntaje Matemáticas</th>
+                            <th>Nivel M</th>
+                            <th>Puntaje Sociales</th>
+                            <th>Nivel S</th>
+                            <th>Puntaje Ciencias</th>
+                            <th>Nivel C</th>
+                            <th>Puntaje Inglés</th>
+                            <th>Nivel I</th>
+                            <th>Puesto</th>
+                            <th>Puntaje Global</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>AC202534579397</td>
+                            <td>ADELY MOSQUERA BELTRAN</td>
+                            <td>65</td>
+                            <td>3</td>
+                            <td>57</td>
+                            <td>3</td>
+                            <td>59</td>
+                            <td>3</td>
+                            <td>48</td>
+                            <td>2</td>
+                            <td>43</td>
+                            <td>A-</td>
+                            <td>22</td>
+                            <td>281</td>
+                        </tr>
+                        <tr>
+                            <td>AC202534579496</td>
+                            <td>AILIN PAOLA HERRERA ESCORCIA</td>
+                            <td>32</td>
+                            <td>1</td>
+                            <td>37</td>
+                            <td>2</td>
+                            <td>44</td>
+                            <td>2</td>
+                            <td>32</td>
+                            <td>1</td>
+                            <td>31</td>
+                            <td>A-</td>
+                            <td>4</td>
+                            <td>179</td>
+                        </tr>
+                        <tr>
+                            <td>AC202534579587</td>
+                            <td>ALEX JUNIOR RONDON TORRES</td>
+                            <td>61</td>
+                            <td>3</td>
+                            <td>59</td>
+                            <td>3</td>
+                            <td>34</td>
+                            <td>1</td>
+                            <td>54</td>
+                            <td>2</td>
+                            <td>50</td>
+                            <td>A1</td>
+                            <td>47</td>
+                            <td>259</td>
+                        </tr>
+                        <tr>
+                            <td>AC202534579314</td>
+                            <td>ALEXANDER JOSE GUTIERREZ OSPINO</td>
+                            <td>65</td>
+                            <td>3</td>
+                            <td>67</td>
+                            <td>3</td>
+                            <td>55</td>
+                            <td>2</td>
+                            <td>63</td>
+                            <td>3</td>
+                            <td>50</td>
+                            <td>A1</td>
+                            <td>45</td>
+                            <td>308</td>
+                        </tr>
+                        <tr>
+                            <td>AC202534579215</td>
+                            <td>ANA PAULA APONTE FERNANDEZ</td>
+                            <td>66</td>
+                            <td>4</td>
+                            <td>66</td>
+                            <td>3</td>
+                            <td>64</td>
+                            <td>3</td>
+                            <td>62</td>
+                            <td>3</td>
+                            <td>54</td>
+                            <td>A1</td>
+                            <td>59</td>
+                            <td>318</td>
+                        </tr>
+                        <!-- ... (agrega aquí todos los otros estudiantes, siguiendo el formato anterior; hay más de 90) ... -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Sección resultados por área -->
+        <section id="areas" class="section hidden">
+            <h2 class="section-title">Resultados por Área</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Área</th>
+                        <th>Puntaje promedio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lectura Crítica</td>
+                        <td>51.8</td>
+                    </tr>
+                    <tr>
+                        <td>Matemáticas</td>
+                        <td>47.7</td>
+                    </tr>
+                    <tr>
+                        <td>Sociales y ciudadanas</td>
+                        <td>43.98</td>
+                    </tr>
+                    <tr>
+                        <td>Ciencias naturales</td>
+                        <td>46.87</td>
+                    </tr>
+                    <tr>
+                        <td>Inglés</td>
+                        <td>48.98</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="cards">
+                <div class="card">Área más destacada: <strong>Lectura Crítica (51.8)</strong></div>
+                <div class="card">Área menos destacada: <strong>Sociales y ciudadanas (43.98)</strong></div>
+            </div>
+        </section>
+
+        <!-- Después de la sección de “Resultados por área” -->
+
+        <!-- Mejores Estudiantes por Área -->
+        <section id="mejores-area" class="section hidden">
+            <h2 class="section-title">Mejores estudiantes por área</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Área</th>
+                        <th>Nombre</th>
+                        <th>Puntaje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Lectura Crítica</td>
+                        <td>SOFIA CHAVARRO RODRIGUEZ</td>
+                        <td>78</td>
+                    </tr>
+                    <tr>
+                        <td>Matemáticas</td>
+                        <td>SOFIA CHAVARRO RODRIGUEZ</td>
+                        <td>75</td>
+                    </tr>
+                    <tr>
+                        <td>Sociales y ciudadanas</td>
+                        <td>SOFIA CHAVARRO RODRIGUEZ</td>
+                        <td>70</td>
+                    </tr>
+                    <tr>
+                        <td>Ciencias naturales</td>
+                        <td>SOFIA CHAVARRO RODRIGUEZ</td>
+                        <td>70</td>
+                    </tr>
+                    <tr>
+                        <td>Inglés</td>
+                        <td>SOFIA CHAVARRO RODRIGUEZ</td>
+                        <td>70</td>
+                    </tr>
+                    <!-- Puedes reemplazar estos valores con los puntajes reales más altos en cada área del Excel -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Niveles de Inglés -->
+        <section id="niveles-ingles" class="section hidden">
+            <h2 class="section-title">Comparativa de niveles de inglés</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nivel</th>
+                        <th>Cantidad de estudiantes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B1</td>
+                        <td>12</td>
+                    </tr>
+                    <tr>
+                        <td>A2</td>
+                        <td>28</td>
+                    </tr>
+                    <tr>
+                        <td>A1</td>
+                        <td>30</td>
+                    </tr>
+                    <tr>
+                        <td>A-</td>
+                        <td>20</td>
+                    </tr>
+                    <!-- Valores de ejemplo, cambia por el conteo real de cada nivel en tu Excel -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Sección de Gráficas -->
+        <section id="graficas" class="section hidden">
+            <h2 class="section-title">Visualización gráfica de resultados</h2>
+            <div class="card">
+                <p>Aquí irán las gráficas de barras, pastel o líneas comparando áreas, promedios, distribución de
+                    niveles, etc. (Listo para integración futura con JS y CSS)</p>
+                <p>[Espacio reservado para gráficos dinámicos]</p>
+            </div>
+        </section>
+
+        <!-- Para activar estas nuevas secciones agrega los botones en el menú lateral -->
+        <!-- Ejemplo -->
+        <button id="btn-mejores-area" onclick="showSection('mejores-area')">Top Área</button>
+        <button id="btn-niveles-ingles" onclick="showSection('niveles-ingles')">Niveles Inglés</button>
+        <button id="btn-graficas" onclick="showSection('graficas')">Gráficas</button>
+
+
+
+
+
+
+        <!-- Sección comparador -->
+        <section id="comparador" class="section hidden">
+            <h2 class="section-title">Comparador</h2>
+            <div class="card">
+                <p>Panel para comparar estudiantes o áreas (estructura lista para datos dinámicos).</p>
+            </div>
+        </section>
+
+        <!-- Sección reportes -->
+        <section id="reportes" class="section hidden report-section">
+            <h2 class="section-title">Reportes y Exportación</h2>
+            <button>Exportar PDF</button>
+            <button>Exportar CSV</button>
+            <div style="margin-top:18px;">
+                <strong>Notas/Conclusiones:</strong>
+                <br>Ejemplo: "El 20% de los estudiantes obtuvieron nivel Superior."
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        INSTITUCION EDUCATIVA TECNICA INDUSTRIAL JOSE CASTILLO BOLIVAR · 2025 · Créditos: Equipo académico
+    </footer>
+</body>
+
+</html>
