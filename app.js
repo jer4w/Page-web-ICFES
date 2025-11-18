@@ -461,4 +461,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnComparar) {
         btnComparar.addEventListener('click', compararEstudiantes);
     }
+
+    // NUEVO: mostrar/ocultar sidebar en móviles
+    const btnToggle = document.getElementById('btn-toggle-sidebar');
+    const sidebar = document.querySelector('.sidebar');
+
+    if (btnToggle && sidebar) {
+        btnToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden-sidebar');
+        });
+    }
 });
+

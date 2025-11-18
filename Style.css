@@ -123,10 +123,27 @@ body {
     min-height: 100vh;
 }
 
-/* SIDEBAR */
+/* Botón hamburguesa siempre visible */
+.toggle-sidebar {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 2000;             /* más alto que el sidebar */
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #5a3be7, #18b7be);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Sidebar ocultable en móvil, pero visible normal en escritorio */
 .sidebar {
-    width: 260px;
-    background: linear-gradient(180deg, #1a3a7d 0%, #0d1f4d 100%);
+    width: 240px;
+    background: #19347a;
     color: #fff;
     height: 100vh;
     position: fixed;
@@ -135,97 +152,27 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
-    z-index: 1000;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.25s ease-in-out;
+    z-index: 1500;
 }
 
-/* Sidebar colapsado */
-.sidebar.collapsed {
+/* Cuando tenga la clase hidden-sidebar se esconde a la izquierda */
+.sidebar.hidden-sidebar {
     transform: translateX(-260px);
 }
 
-/* Botón toggle para mostrar/ocultar sidebar */
-.sidebar-toggle {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, #18b7be 0%, #14a0a6 100%);
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    z-index: 1001;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(24, 183, 190, 0.4);
-    transition: all 0.3s ease;
+/* En escritorio, el contenido principal deja espacio al sidebar */
+.main-content {
+    margin-left: 240px;
+    padding: 32px 40px;
 }
 
-.sidebar-toggle:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(24, 183, 190, 0.6);
-}
-
-/* Icono hamburguesa */
-.sidebar-toggle span {
-    display: block;
-    width: 24px;
-    height: 2px;
-    background: #fff;
-    position: relative;
-    transition: all 0.3s ease;
-}
-
-.sidebar-toggle span::before,
-.sidebar-toggle span::after {
-    content: '';
-    position: absolute;
-    width: 24px;
-    height: 2px;
-    background: #fff;
-    transition: all 0.3s ease;
-}
-
-.sidebar-toggle span::before {
-    top: -8px;
-}
-
-.sidebar-toggle span::after {
-    top: 8px;
-}
-
-/* Animación cuando el sidebar está abierto */
-.sidebar-toggle.active span {
-    background: transparent;
-}
-
-.sidebar-toggle.active span::before {
-    transform: rotate(45deg);
-    top: 0;
-}
-
-.sidebar-toggle.active span::after {
-    transform: rotate(-45deg);
-    top: 0;
-}
-
-/* Cuando el sidebar está colapsado, mover el botón */
-.sidebar.collapsed~.sidebar-toggle {
-    left: 20px;
-}
-
-.sidebar img {
-    width: 100px;
-    margin: 32px auto 20px;
-    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-    transition: transform 0.3s ease;
-}
-
-.sidebar img:hover {
-    transform: scale(1.05);
+/* En pantallas pequeñas, el contenido ocupa todo el ancho */
+@media (max-width: 991px) {
+    .main-content {
+        margin-left: 0;
+        padding-top: 70px; /* espacio para el botón arriba */
+    }
 }
 
 .menu {
